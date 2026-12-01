@@ -1,6 +1,6 @@
 /*
  * Author: VolodimirZankovskiy
- * Email: volodimirzankovskiy@gmail.com
+ * Email: volodimirzankvoskiy@gmail.com
  * Created: 21.09.2026
  * Course: Spring Security
  * Task №1. Simple web-application
