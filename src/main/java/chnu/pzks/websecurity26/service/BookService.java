@@ -1,9 +1,9 @@
 /*
- * Author: VolodimirZankovskiy
- * Email: volodimirzankvoskiy@gmail.com
- * Created: 21.09.2026
- * Course: Spring Security
- * Task №1. Simple web-application
+- Author: VolodimirZankovskiy
+- Email: volodimirzankovskiy@gmail.com
+- Created: 21.09.2026
+- Course: Spring Security
+- Task №10. JWT Audit
  */
 
 package chnu.pzks.websecurity26.service;
@@ -12,12 +12,16 @@ import chnu.pzks.websecurity26.model.Book;
 import chnu.pzks.websecurity26.repository.BookRepository;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class BookService {
@@ -58,6 +62,9 @@ public class BookService {
 
     public void deleteBook(String id) {
         getBook(id);
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username = (authentication != null) ? authentication.getName() : "anonymous";
         bookRepository.deleteById(id);
+        log.info("Book with id {} was deleted by {}", id, username);
     }
 }

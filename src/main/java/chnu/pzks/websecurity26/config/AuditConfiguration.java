@@ -1,6 +1,6 @@
 /*
  * Author: VolodimirZankovskiy
- * Email: volodimirzankvoskiy@gmail.com
+ * Email: volodimirzankovskiy@gmail.com
  * Created: 07.10.2026
  * Course: Spring Security
  * Task №4. CSRF & Audit
